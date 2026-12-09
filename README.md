@@ -17,6 +17,8 @@
 
 招募问卷完成后，将其正式 URL 填入 `app/content.ts` 的 `siteLinks.questionnaire`。为空时首页显示待开放说明。日文企业站完成后，将其正式 URL 填入同处的 `siteLinks.company`。
 
+官网根路径是独立的月面遥测启动页，预载首页标志和海报后进入 `/home/`。直接访问 HOME 或站内锚点也可打开相应内容。启动页以经纬线绘制旋转月球，背景主等高线和球面月盆轮廓取自 NASA Scientific Visualization Studio 的 [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) 月球高程图（LRO/LOLA，Ernie Wright）。
+
 ## 本地运行
 
 ### Windows 一键启动

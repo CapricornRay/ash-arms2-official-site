@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { content, interfaceCopy, type Locale } from "./content";
+import { content, interfaceCopy, media, type Locale } from "./content";
 import chapters from "./world.json";
-
-export const media = (file: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/${file}`;
 
 export function Overlay({ title, closeLabel, onClose, children }: {
   title: string; closeLabel: string; onClose: () => void; children: ReactNode;

@@ -1,3 +1,5 @@
+export const media = (file: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/${file}`;
+
 export const locales = ["zh", "en", "ja", "ko", "ru"] as const;
 
 export type Locale = (typeof locales)[number];
@@ -589,4 +591,18 @@ export const interfaceCopy = {
     "tgs": "Итоги TGS · Подготовка демоверсии 2027 года",
     "play": "Смотреть видео"
   }
+} as const;
+
+export const monitorCopy = {
+  title: "CONNECTING TO TARDIS",
+  stages: [
+    "VERIFYING VISITOR IDENTITY",
+    "IDENTITY VERIFIED",
+    "AUTHENTICATION RESULT: AGENT",
+    "ESTABLISHING COMMS LINK",
+    "COMMS LINK ESTABLISHED",
+    "CONNECTED TO DEDICATED CHANNEL",
+  ],
+  fallback: "OPENING HOME",
+  enter: "Enter HOME",
 } as const;

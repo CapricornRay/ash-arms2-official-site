@@ -1,0 +1,183 @@
+.telemetry {
+  --screen: #141917;
+  --ink: #e6e8de;
+  --subtle: #9ca99c;
+  --signal: #f4c538;
+  --pad: clamp(17px, 4.4vw, 78px);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 280px;
+  position: relative;
+  padding: clamp(5px, .7vmin, 10px);
+  color: var(--ink);
+  background: #292d29;
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+}
+.telemetry-tube {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--screen);
+  border: 1px solid #3d423c;
+}
+.telemetry-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.telemetry-chart {
+  position: absolute;
+  inset: -3%;
+  transform: translate(var(--pan-x), var(--pan-y));
+  transition: transform 90ms linear;
+}
+.telemetry-terrain {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .45;
+}
+.surface-plot {
+  position: absolute;
+  left: 22%;
+  top: 39%;
+  width: clamp(320px, 42%, 740px);
+  height: auto;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  color: var(--signal);
+  fill: none;
+}
+.surface-plot :is(path, circle) { vector-effect: non-scaling-stroke; }
+.survey-rules { stroke: #ad803c; stroke-width: 1; opacity: .52; }
+.survey-traverse { stroke: #b18b46; stroke-width: 1; stroke-dasharray: 2 5; opacity: .58; }
+.survey-course { stroke: #dac383; stroke-width: 1.3; stroke-dasharray: 4 6; }
+.survey-trail { stroke: #bc9949; stroke-width: 1.3; }
+.survey-destination { stroke: currentColor; stroke-width: 1; }
+.station-ring { fill: var(--screen); }
+.station-fix { fill: currentColor; stroke: none; }
+.survey-destination text {
+  fill: currentColor;
+  stroke: none;
+  font: 600 12px/1 Consolas, monospace;
+  letter-spacing: .1em;
+}
+.survey-vehicle {
+  transform: translate(var(--vehicle-x), var(--vehicle-y));
+  transition: transform 90ms linear;
+}
+.vehicle-brackets { stroke: currentColor; stroke-width: 1.75; }
+.vehicle-hull { fill: currentColor; stroke: var(--screen); stroke-width: 1; }
+.telemetry-chart[data-arrived] .station-ring { stroke-width: 2; }
+.telemetry-chart[data-arrived] .vehicle-hull { opacity: 0; }
+.telemetry-reticle { position: relative; width: min(74cqh, 78cqw, 650px); aspect-ratio: 1; }
+.telemetry-globe { display: block; width: 100%; height: 100%; fill: none; }
+.telemetry-globe :is(circle,path) { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.moon-limb { fill: var(--screen); stroke: #959e90; stroke-width: 1.35; }
+.moon-grid { stroke: #798775; stroke-width: 1; }
+.moon-basins { stroke: #aab2a3; stroke-width: 1.25; }
+.moon-equator { stroke: #9aa593; stroke-width: 1.25; }
+.telemetry-source {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(12px, 2.4vh, 26px);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--subtle);
+  font: 600 10px/1.25 Consolas, monospace;
+  letter-spacing: .14em;
+}
+.telemetry-source::before { content: ""; width: 24px; height: 6px; border: solid #818a7f; border-width: 0 1px 1px; }
+
+/* Align both labels to the bar. The percentage occupies its own right-hand gutter. */
+.telemetry-readout {
+  --track-height: clamp(20px, 2.65vw, 35px);
+  --side-room: clamp(56px, 11vw, 100px);
+  position: absolute;
+  left: 50%;
+  top: 79.4%;
+  width: min(44rem, calc(100% - 2 * var(--side-room)));
+  height: var(--track-height);
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  color: var(--signal);
+  font-family: Consolas, "Liberation Mono", monospace;
+}
+.telemetry-readout::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -62px calc(-1 * var(--side-room));
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #101714ef 26%, #101714f5 50%, #101714ef 73%, transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--side-room), black calc(100% - 25px), transparent);
+}
+.telemetry-readout h1, .telemetry-status {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0;
+  text-align: center;
+  line-height: 1.18;
+}
+.telemetry-readout h1 {
+  bottom: calc(100% + 8px);
+  font-size: clamp(15px, 1.75vw, 26px);
+  font-weight: 700;
+  letter-spacing: .055em;
+}
+.telemetry-status {
+  top: calc(100% + 10px);
+  color: #eed581;
+  font-size: clamp(10px, 1.05vw, 15px);
+  font-weight: 600;
+  letter-spacing: .065em;
+}
+.telemetry-bar {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  background: #201e13;
+}
+.telemetry-bar i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(128deg, var(--signal) 0 2px, transparent 2px 5px);
+}
+.telemetry-count {
+  position: absolute;
+  left: calc(100% + clamp(7px, .8vw, 14px));
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(16px, 2.25vw, 34px);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.telemetry-recovery {
+  position: absolute; right: var(--pad); bottom: var(--pad); z-index: 2;
+  padding: 12px 16px; background: var(--signal); color: #141714;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  animation: receiver-recover 0s 10s both;
+}
+.telemetry-recovery:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+@keyframes receiver-recover { from {visibility:hidden} to {visibility:visible} }
+@media (max-width: 640px) {
+  .telemetry-terrain { opacity: .32; }
+  .telemetry-reticle { width: min(88cqw, 78cqh); }
+  .telemetry-bar { padding: 2px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .surface-plot { left: 43%; top: 22%; width: min(90%, 530px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-chart, .survey-vehicle { transition: none; }
+  .telemetry-chart, .telemetry-chart:not([data-arrived]) .survey-vehicle { transform: none; }
+  .survey-trail { visibility: hidden; }
+}

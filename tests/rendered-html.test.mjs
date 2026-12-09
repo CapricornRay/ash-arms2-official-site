@@ -9,8 +9,24 @@ const pagesBase =
     ? "/ash-arms2-official-site"
     : "";
 
+test("exports an independent telemetry entry and the HOME destination", async () => {
+  const entry = await readFile(new URL("index.html", clientRoot), "utf8");
+  assert.match(entry, /class="telemetry"/);
+  assert.match(entry, /role="progressbar"/);
+  assert.ok(entry.includes('<h1 id="connection-title">CONNECTING TO TARDIS</h1>'));
+  assert.match(entry, /VERIFYING VISITOR IDENTITY/);
+  assert.doesNotMatch(entry, /月面遥测|接收月面影像|接收进度/);
+  assert.match(entry, /class="moon-grid" d="M/);
+  assert.match(entry, /class="moon-basins" d="M/);
+  assert.ok(entry.includes('href="' + pagesBase + '/home/"'));
+  assert.ok(entry.includes(pagesBase + "/media/lunar-contours.svg"));
+  assert.doesNotMatch(entry, /class="masthead"|id="news"|class="landing-content"/);
+  const home = await readFile(new URL("home/index.html", clientRoot), "utf8");
+  assert.doesNotMatch(home, /class="telemetry"|class="landing-receiver"/);
+});
+
 test("exports a complete static homepage", async () => {
-  const html = await readFile(new URL("index.html", clientRoot), "utf8");
+  const html = await readFile(new URL("home/index.html", clientRoot), "utf8");
 
   assert.match(
     html,
@@ -28,7 +44,7 @@ test("exports a complete static homepage", async () => {
 });
 
 test("uses GitHub Pages-safe asset paths", async () => {
-  const html = await readFile(new URL("index.html", clientRoot), "utf8");
+  const html = await readFile(new URL("home/index.html", clientRoot), "utf8");
 
   assert.match(html, new RegExp(`${pagesBase}/assets/`));
   assert.match(html, new RegExp(`${pagesBase}/media/logo\\.png`));
@@ -53,6 +69,7 @@ test("includes the static files required by the homepage", async () => {
 
 test("ships every film, world chapter and unit detail used by the showcase", async () => {
   const files = [
+    "lunar-contours.svg",
     "home-loop.mp4", "home-poster.jpg", "pv01.mp3", "embers.png", "goblin-cave.png",
     ...Array.from({ length: 6 }, (_, i) => "section-kv-" + (i + 1) + ".webp"),
     ...["film-gameplay", "film-tgs", "film-transmission"].flatMap(name => [name + ".jpg", name + ".mp4"]),
@@ -60,7 +77,7 @@ test("ships every film, world chapter and unit detail used by the showcase", asy
     ...Array.from({ length: 6 }, (_, i) => "world-" + (i + 1)).flatMap(name => [name + ".jpg", name + ".mp4"]),
   ];
   await Promise.all(files.map(file => access(new URL("media/" + file, clientRoot))));
-  const html = await readFile(new URL("index.html", clientRoot), "utf8");
+  const html = await readFile(new URL("home/index.html", clientRoot), "utf8");
   for (const id of ["home", "news", "world", "dolls", "media"]) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }

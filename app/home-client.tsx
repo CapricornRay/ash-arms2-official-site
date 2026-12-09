@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { content, interfaceCopy, localeLabels, locales, siteLinks, socialLinks, type Locale } from "./content";
-import Showcase, { AmbientVideo, media, Overlay } from "./showcase";
+import { content, interfaceCopy, media, localeLabels, locales, siteLinks, socialLinks, type Locale } from "./content";
+import Showcase, { AmbientVideo, Overlay } from "./showcase";
 
 const STEAM_URL = "https://store.steampowered.com/app/4483300/";
 const navigation = [
