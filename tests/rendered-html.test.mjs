@@ -1,87 +1,74 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-const templateRoot = new URL("../", import.meta.url);
-const previewRoot = new URL("../app/_sites-preview/", import.meta.url);
+const projectRoot = new URL("../", import.meta.url);
+const clientRoot = new URL("../dist/client/", import.meta.url);
+const pagesBase =
+  process.env.GITHUB_ACTIONS === "true"
+    ? "/ash-arms2-official-site"
+    : "";
 
-async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+test("exports a complete static homepage", async () => {
+  const html = await readFile(new URL("index.html", clientRoot), "utf8");
 
-  return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
+  assert.match(
+    html,
+    /<title>Ash Arms II: The Darkside of the Moon \| Official Site<\/title>/,
   );
-}
-
-test("server-renders the starter loading skeleton", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
-  assert.match(html, developmentPreviewMeta);
-  assert.match(html, /<title>Your site is taking shape<\/title>/i);
-  assert.match(html, /Codex is working/);
-  assert.match(html, /Your site is taking shape/);
-  assert.match(html, /Codex is building the first version/);
-  assert.match(html, /react-loading-skeleton/);
-  assert.match(html, /role="status"/);
+  assert.match(html, /在月之背面，重启战争。/);
+  assert.match(html, /<p class="platform-tag"><i><\/i>-可变型3D美少女机娘-TPS联机-共斗PVE-<\/p>/);
+  assert.match(html, /https:\/\/x\.com\/Asharms2_Staff/);
+  assert.match(html, /https:\/\/www\.youtube\.com\/@Asharms2/);
+  assert.match(html, /ZH/);
+  assert.match(html, /EN/);
+  assert.match(html, /JA/);
+  assert.match(html, /KO/);
+  assert.match(html, /RU/);
 });
 
-test("keeps the loading skeleton scoped and disposable", async () => {
-  const [preview, css, page, layout, packageJson, files] = await Promise.all([
-    readFile(new URL("SkeletonPreview.tsx", previewRoot), "utf8"),
-    readFile(new URL("preview.css", previewRoot), "utf8"),
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../package.json", import.meta.url), "utf8"),
-    readdir(previewRoot),
+test("uses GitHub Pages-safe asset paths", async () => {
+  const html = await readFile(new URL("index.html", clientRoot), "utf8");
+
+  assert.match(html, new RegExp(`${pagesBase}/assets/`));
+  assert.match(html, new RegExp(`${pagesBase}/media/logo\\.png`));
+  assert.match(html, new RegExp(`${pagesBase}/favicon\\.png`));
+
+  if (pagesBase) {
+    assert.doesNotMatch(html, /(?:src|href)="\/(?:assets|media)\//);
+    assert.doesNotMatch(html, /(?:src|href)="\/favicon\.png/);
+  }
+});
+
+test("includes the static files required by the homepage", async () => {
+  await Promise.all([
+    access(new URL("index.html", clientRoot)),
+    access(new URL("404.html", clientRoot)),
+    access(new URL("favicon.png", clientRoot)),
+    access(new URL("media/hero.jpg", clientRoot)),
+    access(new URL("media/logo.png", clientRoot)),
+    access(new URL(".github/workflows/deploy-pages.yml", projectRoot)),
   ]);
+});
 
-  assert.deepEqual(files.sort(), ["SkeletonPreview.tsx", "preview.css"]);
-  assert.match(preview, /from "react-loading-skeleton"/);
-  assert.match(preview, /baseColor="#eceae7"/);
-  assert.match(preview, /highlightColor="#f9f8f6"/);
-  assert.match(preview, /duration=\{2\.8\}/);
-  assert.match(preview, /sites-skeleton-search-placeholder/);
-  assert.match(packageJson, /"react-loading-skeleton": "3\.5\.0"/);
-
-  const shellIndex = preview.indexOf('className="sites-skeleton-shell"');
-  const statusIndex = preview.indexOf('className="sites-skeleton-status"');
-  assert.ok(shellIndex >= 0 && statusIndex > shellIndex);
-  assert.match(css, /position:\s*fixed/);
-  assert.match(css, /inset:\s*0/);
-  assert.match(css, /opacity:\s*0\.52/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.doesNotMatch(css, /#020617|canvas|pets|progress/i);
-  assert.doesNotMatch(
-    preview,
-    /loading-spinner|status-mark|status-progress|canvas|cookie|random/i,
-  );
-
-  assert.match(page, /export const metadata:\s*Metadata/);
-  assert.match(page, /"codex-preview": "development"/);
-  assert.match(page, /<SkeletonPreview \/>/);
-  assert.match(layout, /title:\s*"Starter Project"/);
-  assert.doesNotMatch(layout, /codex-preview|_sites-preview|themeColor|\bViewport\b/);
-  assert.doesNotMatch(css, /(^|\s)(html|body)\s*\{/m);
-
-  await assert.rejects(
-    access(new URL("public/_sites-preview", templateRoot)),
-  );
+test("ships every film, world chapter and unit detail used by the showcase", async () => {
+  const files = [
+    "home-loop.mp4", "home-poster.jpg", "pv01.mp3", "embers.png", "goblin-cave.png",
+    ...Array.from({ length: 6 }, (_, i) => "section-kv-" + (i + 1) + ".webp"),
+    ...["film-gameplay", "film-tgs", "film-transmission"].flatMap(name => [name + ".jpg", name + ".mp4"]),
+    ...["abrams", "marder", "a10"].flatMap(name => [name + "-portrait.png", name + "-hangar.jpg"]),
+    ...Array.from({ length: 6 }, (_, i) => "world-" + (i + 1)).flatMap(name => [name + ".jpg", name + ".mp4"]),
+  ];
+  await Promise.all(files.map(file => access(new URL("media/" + file, clientRoot))));
+  const html = await readFile(new URL("index.html", clientRoot), "utf8");
+  for (const id of ["home", "news", "world", "dolls", "media"]) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.ok(html.includes("©2026 EMBERS Inc. ALL RIGHTS RESERVED"));
+  assert.match(html, /<strong>作战单位<\/strong><small>DOLLS<\/small>/);
+  assert.match(html, /<section id="dolls"[^>]*><header[^>]*><span lang="en">DOLLS<\/span><h2>作战单位<\/h2>/);
+  for (const address of ["hr@asharms.com", "moon_darkside@asharmsii.com"]) {
+    assert.ok(html.includes(address), address);
+    assert.ok(!html.includes("mailto:" + address), address);
+  }
 });

@@ -1,15 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./showcase.css";
+
+export const dynamic = "force-static";
+
+const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: "Ash Arms II: The Darkside of the Moon | Official Site",
   description:
     "Ash Arms II: The Darkside of the Moon official website. Wishlist now on Steam for PC.",
   applicationName: "Ash Arms II",
+  formatDetection: { email: false },
   keywords: ["Ash Arms II", "The Darkside of the Moon", "Steam", "PC", "war game", "mecha"],
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
+    icon: `${assetBasePath}/favicon.png`,
+    shortcut: `${assetBasePath}/favicon.png`,
   },
   openGraph: {
     title: "Ash Arms II: The Darkside of the Moon",

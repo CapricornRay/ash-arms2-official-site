@@ -29,10 +29,10 @@ if not exist "node_modules" (
 )
 
 echo [2/2] 正在启动灰烬战线2官方网站……
-echo 本地地址：http://[::1]:41733
+echo 本地地址：http://127.0.0.1:41733/
 echo 关闭随后出现的服务器窗口即可停止网站。
 
 start "Ash Arms II Local Server" cmd /k "cd /d ""%~dp0"" && npm.cmd run local"
 timeout /t 4 /nobreak >nul
-start "" "http://[::1]:41733"
+start "" "http://127.0.0.1:41733/"
 exit /b 0
