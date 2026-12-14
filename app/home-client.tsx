@@ -25,7 +25,7 @@ export default function Home() {
   const [socialOpen, setSocialOpen] = useState(false);
   const [section, setSection] = useState("home");
   const [solid, setSolid] = useState(false);
-  const [popup, setPopup] = useState<"recruit" | "about" | null>(null);
+  const [recruitOpen, setRecruitOpen] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
@@ -38,7 +38,11 @@ export default function Home() {
 
   useEffect(() => {
     const saved = localStorage.getItem("asharms-locale") as Locale | null;
-    const restoreLocale = requestAnimationFrame(() => { if (saved && locales.includes(saved)) setLocale(saved); });
+    const requested = new URLSearchParams(location.search).get("lang") as Locale | null;
+    const restoreLocale = requestAnimationFrame(() => {
+      if (requested && locales.includes(requested)) setLocale(requested);
+      else if (saved && locales.includes(saved)) setLocale(saved);
+    });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
     const observer = new IntersectionObserver(entries => {
@@ -153,7 +157,7 @@ export default function Home() {
           <p className="platform-tag">{useChineseArtwork ? "可变型3D美少女机娘/TPS联机/共斗PVE" : copy.hero.eyebrow}</p>
           <div className="landing-actions">
             <button className={"landing-cta landing-cta--recruit" + (useChineseArtwork ? " has-art" : "")}
-              type="button" onClick={() => setPopup("recruit")}>
+              type="button" onClick={() => setRecruitOpen(true)}>
               <span className={useChineseArtwork ? "hero-text-only" : undefined}>{ui.recruit}</span>
               {useChineseArtwork && <HeroArtwork asset="recruit" />}
             </button>
@@ -194,14 +198,16 @@ export default function Home() {
     <footer className="base-footer">
       <div className="studio-marks"><img src={media("embers.png")} alt="Embers Studio" loading="lazy"/><img src={media("goblin-cave.png")} alt="Goblin Cave" loading="lazy"/></div>
       <div className="footer-contact">
-        <div>{siteLinks.company ? <a href={siteLinks.company}>{ui.about}</a> : <button onClick={() => setPopup("about")}>{ui.about}</button>}{ui.about.toUpperCase() !== "ABOUT US" && <small>ABOUT US</small>}</div>
+        <a href={siteLinks.company} hrefLang="ja">
+          {ui.about}{ui.about.toUpperCase() !== "ABOUT US" && <small>ABOUT US</small>}
+        </a>
         <div><span>{ui.contact}</span>{ui.contact.toUpperCase() !== "CONTACT US" && <small>CONTACT US</small>}<span className="email">moon_darkside@asharmsii.com</span></div>
         <div><span>{ui.join}</span>{ui.join.toUpperCase() !== "JOIN US" && <small>JOIN US</small>}<span className="email">hr@asharms.com</span></div>
       </div>
       <p>{copy.footer.rights}</p>
     </footer>
-    {popup && <Overlay title={popup==="recruit"?ui.recruit:ui.about} closeLabel={ui.close} onClose={() => setPopup(null)}>
-      <div className="brief">{popup==="about"?<p>{ui.aboutPending}</p>:siteLinks.questionnaire?
+    {recruitOpen && <Overlay title={ui.recruit} closeLabel={ui.close} onClose={() => setRecruitOpen(false)}>
+      <div className="brief">{siteLinks.questionnaire?
         <a className="primary-action" href={siteLinks.questionnaire} target="_blank" rel="noreferrer">{ui.apply} ↗</a>:<p role="status">{ui.pending}</p>}</div>
     </Overlay>}
   </main>;

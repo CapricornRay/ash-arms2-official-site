@@ -432,8 +432,11 @@ export const content = {
 } as const;
 
 
-// Set these destinations when recruitment and the Japanese corporate website open.
-export const siteLinks: { questionnaire: string; company: string } = { questionnaire: "", company: "" };
+// Fill in the recruitment URL when the questionnaire opens.
+export const siteLinks = {
+  questionnaire: "",
+  company: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/embers/`,
+};
 
 export const interfaceCopy = {
   "zh": {
@@ -446,7 +449,6 @@ export const interfaceCopy = {
     "pending": "测试招募问卷正在准备中，开放后可在此填写。",
     "apply": "填写招募问卷",
     "about": "关于我们",
-    "aboutPending": "株式会社 EMBERS 的日文企业站正在筹备中。",
     "latest": "最新",
     "more": "查看全部",
     "close": "关闭",
@@ -479,7 +481,6 @@ export const interfaceCopy = {
     "pending": "The recruitment questionnaire is being prepared. Return here to apply when it opens.",
     "apply": "Open questionnaire",
     "about": "About us",
-    "aboutPending": "The Japanese corporate site for EMBERS Inc. is in preparation.",
     "latest": "Latest",
     "more": "View all",
     "close": "Close",
@@ -512,7 +513,6 @@ export const interfaceCopy = {
     "pending": "テスト参加者募集のアンケートは準備中です。受付開始後、こちらからご応募いただけます。",
     "apply": "アンケートに進む",
     "about": "私たちについて",
-    "aboutPending": "株式会社EMBERSの企業サイトは現在準備中です。",
     "latest": "最新",
     "more": "一覧を見る",
     "close": "閉じる",
@@ -545,7 +545,6 @@ export const interfaceCopy = {
     "pending": "테스트 참가 설문을 준비 중입니다. 모집이 시작되면 여기에서 신청할 수 있습니다.",
     "apply": "설문 작성",
     "about": "회사 소개",
-    "aboutPending": "주식회사 EMBERS의 일본어 기업 사이트는 준비 중입니다.",
     "latest": "최신",
     "more": "전체 보기",
     "close": "닫기",
@@ -578,7 +577,6 @@ export const interfaceCopy = {
     "pending": "Анкета для участия в тестировании готовится. Когда набор откроется, вы сможете заполнить её здесь.",
     "apply": "Открыть анкету",
     "about": "О нас",
-    "aboutPending": "Японский корпоративный сайт EMBERS находится в разработке.",
     "latest": "Все",
     "more": "Все новости",
     "close": "Закрыть",

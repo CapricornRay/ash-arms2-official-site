@@ -115,10 +115,9 @@
 .studio-marks,.footer-contact { display:flex; justify-content:center; align-items:center; gap:clamp(22px,4vw,68px); }
 .studio-marks img { width:auto; height:clamp(40px,4.1vw,64px); }
 .footer-contact { align-items:start; flex-wrap:wrap; margin:30px 0; }
-.footer-contact > div { display:grid; justify-items:center; gap:4px; }
-.footer-contact button { padding:0; border:0; background:transparent; color:inherit; }
+.footer-contact > :is(div,a) { display:grid; justify-items:center; gap:4px; }
 .footer-contact small,.base-footer p { font:10px/1.6 Consolas,monospace; letter-spacing:.1em; color:#939c94; }
-.footer-contact .email { margin-top:4px; font-size:13px; color:#c1c8bf; }.footer-contact a:hover,.footer-contact button:hover { color:var(--yellow); }
+.footer-contact .email { margin-top:4px; font-size:13px; color:#c1c8bf; }.footer-contact a:hover { color:var(--yellow); }
 .base-footer p { border-top:1px solid #252c28; padding-top:17px; margin:0; }
 .intel-dialog { padding:0; border:1px solid #67715f; background:#101615; color:var(--paper); width:min(900px,calc(100% - 32px)); max-height:90svh; }
 .intel-dialog::backdrop { background:#010404cf; backdrop-filter:blur(5px); }

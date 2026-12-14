@@ -25,6 +25,51 @@ test("exports an independent telemetry entry and the HOME destination", async ()
   assert.doesNotMatch(home, /class="telemetry"|class="landing-receiver"/);
 });
 
+test("connects ABOUT US to all Japanese corporate pages under the configured base", async () => {
+  const home = await readFile(new URL("home/index.html", clientRoot), "utf8");
+  const base = pagesBase + "/embers/";
+  assert.ok(home.includes('href="' + base + '"'));
+  for (const page of ["", "products/", "gallery/", "company/", "news/", "privacy/"]) {
+    const html = await readFile(new URL("embers/" + page + "index.html", clientRoot), "utf8");
+    assert.match(html, /<title>[^<]*株式会社EMBERS<\/title>/);
+    assert.match(html, /lang="ja"/);
+    assert.match(html, /©EMBERS Inc/);
+    assert.doesNotMatch(html, /class="telemetry"|<audio|<video|<div class="site-shell"/);
+    for (const dst of ["", "news/", "products/", "gallery/", "company/", "privacy/"]) {
+      assert.ok(html.includes('href="' + base + dst + '"'), page + " -> " + dst);
+    }
+    assert.ok(html.includes('href="https://asharms.booth.pm/"'));
+    if (pagesBase) assert.doesNotMatch(html, /(?:src|href)="\/(?:assets|media|home|embers)\//);
+    for (const match of html.matchAll(/(?:src|srcSet)="([^"]+)"/gi)) {
+      for (const value of match[1].split(", ")) {
+        const file = value.split(" ")[0];
+        if (file.includes("/media/")) {
+          assert.ok(file.startsWith(pagesBase + "/media/"), file);
+          await access(new URL(file.slice(pagesBase.length + 1), clientRoot));
+        }
+      }
+    }
+  }
+});
+
+test("exports both works, the gallery, company details and the seven privacy sections", async () => {
+  const section = name => readFile(new URL("embers/" + name + "/index.html", clientRoot), "utf8");
+  const products = await section("products");
+  assert.match(products, /アッシュアームズ -灰燼戦線-/);
+  assert.match(products, /Ash Arms II: The Darkside of the Moon/);
+  assert.ok(products.includes('href="' + pagesBase + '/home/?lang=ja"'));
+  const gallery = await section("gallery");
+  for (const key of ["new-year", "anniversary", "summer", "shopping"]) {
+    assert.ok(gallery.includes(pagesBase + "/media/embers/" + key + "-sm.webp"));
+    await access(new URL("media/embers/" + key + ".webp", clientRoot));
+  }
+  assert.match(await section("company"), /兵庫県神戸市北区大原一丁目10-1/);
+  const policy = await section("privacy");
+  assert.equal(policy.match(/<h2>/g)?.length, 7);
+  assert.match(policy, /<h2>7\.お問い合わせ<\/h2><p>[^<]*cs_ash@asharms\.com[^<]*<\/p>/);
+  assert.doesNotMatch(policy, /新邮箱|info@embers\.com|現在準備中です/);
+});
+
 test("exports a complete static homepage", async () => {
   const html = await readFile(new URL("home/index.html", clientRoot), "utf8");
 
