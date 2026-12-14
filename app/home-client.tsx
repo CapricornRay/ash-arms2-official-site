@@ -9,7 +9,14 @@ const navigation = [
   ["home", "home", "HOME"], ["news", "news", "NEWS"], ["world", "world", "WORLD"],
   ["dolls", "dolls", "DOLLS"], ["media", "films", "FILMS"],
 ] as const;
-const socialMarks = { x: "𝕏", youtube: "▶", bilibili: "••", weibo: "微博", rednote: "小红书" };
+const heroAsset = (file: string) => media("home-hero/" + file + ".png");
+
+function HeroArtwork({ asset, className = "" }: { asset: string; className?: string }) {
+  return <span className={"hero-swap " + className} aria-hidden="true">
+    <img className="hero-swap-base" src={heroAsset(asset)} alt="" />
+    <img className="hero-swap-hover" src={heroAsset(asset + "-hover")} alt="" />
+  </span>;
+}
 
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("zh");
@@ -27,6 +34,7 @@ export default function Home() {
   const languageControl = useRef<HTMLDivElement>(null);
   const copy = content[locale];
   const ui = interfaceCopy[locale];
+  const useChineseArtwork = locale === "zh";
 
   useEffect(() => {
     const saved = localStorage.getItem("asharms-locale") as Locale | null;
@@ -132,19 +140,54 @@ export default function Home() {
     <section id="home" className="landing">
       <AmbientVideo className="landing-film" file="home-loop.mp4" poster="home-poster.jpg" />
       <div className="landing-content">
-        <img className="game-logo" src={media("logo.png")} alt="Ash Arms II: The Darkside of the Moon" />
-        <p className="platform-tag"><i />{copy.hero.eyebrow}</p>
-        <h1>{copy.hero.title}</h1>
-        <div className="landing-actions">
-          <button className="primary-action" onClick={() => setPopup("recruit")}>{ui.recruit}<span>↗</span></button>
-          <a className="wishlist" href={STEAM_URL} target="_blank" rel="noreferrer">{copy.hero.primary}<b>↗</b></a>
+        <img className="game-logo" src={heroAsset("logo")} width={688} height={444}
+          fetchPriority="high" alt="Ash Arms II: The Darkside of the Moon" />
+        <div className="landing-copy">
+          <h1 className="landing-title">
+            <span className={useChineseArtwork ? "hero-text-only" : undefined}>{copy.hero.title}</span>
+            {useChineseArtwork && <span className="landing-title-art" aria-hidden="true">
+              <img className="landing-title-glow" src={heroAsset("title-glow")} alt="" width={509} height={64} />
+              <img src={heroAsset("title")} alt="" width={509} height={64} />
+            </span>}
+          </h1>
+          <p className="platform-tag">{useChineseArtwork ? "可变型3D美少女机娘/TPS联机/共斗PVE" : copy.hero.eyebrow}</p>
+          <div className="landing-actions">
+            <button className={"landing-cta landing-cta--recruit" + (useChineseArtwork ? " has-art" : "")}
+              type="button" onClick={() => setPopup("recruit")}>
+              <span className={useChineseArtwork ? "hero-text-only" : undefined}>{ui.recruit}</span>
+              {useChineseArtwork && <HeroArtwork asset="recruit" />}
+            </button>
+            <a className={"landing-cta landing-cta--steam" + (useChineseArtwork ? " has-art" : "")}
+              href={STEAM_URL} target="_blank" rel="noreferrer">
+              <span className={useChineseArtwork ? "hero-text-only" : undefined}>{copy.hero.primary}</span>
+              {useChineseArtwork && <HeroArtwork asset="steam" />}
+            </a>
+          </div>
         </div>
       </div>
-      <aside className={"community-rail"+(socialOpen?" expanded":"")} aria-label={ui.social}>
-        <button className="rail-toggle" aria-label={ui.social} aria-expanded={socialOpen} onClick={() => setSocialOpen(!socialOpen)}>◎</button>
-        <div>{socialLinks.map(s => <a key={s.key} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label}><b className={"social-icon-"+s.key} aria-hidden="true">{socialMarks[s.key]}</b><span>{s.label}</span></a>)}</div>
+      <aside className={"community-rail" + (socialOpen ? " expanded" : "")} aria-label={ui.social}>
+        <button className="rail-toggle" type="button" aria-label={ui.social}
+          aria-controls="home-community-links" aria-expanded={socialOpen}
+          onClick={() => setSocialOpen(!socialOpen)}>◎</button>
+        <div id="home-community-links" className="community-links">
+          <img className="community-backplate" src={heroAsset("social-rail")} alt="" width={55} height={383} />
+          {socialLinks.map(s => <a key={s.key} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
+            <HeroArtwork asset={"social-" + s.key} className="community-icon" />
+            <span className="community-tooltip" aria-hidden="true">
+              <img className="community-label-frame" src={heroAsset("social-label")} alt="" width={129} height={24} />
+              <img className="community-lamp" src={heroAsset("social-lamp")} alt="" width={38} height={53} />
+              <span>{s.label}</span>
+            </span>
+          </a>)}
+        </div>
       </aside>
-      <a className="downlink" href="#news" aria-label={copy.hero.scroll}><span aria-hidden="true">↓</span></a>
+      <a className="downlink" href="#news" aria-label={copy.hero.scroll}>
+        <span className="downlink-mouse" aria-hidden="true">
+          <img className="downlink-fill" src={heroAsset("mouse-filled")} alt="" width={22} height={38} />
+          <img className="downlink-wipe" src={heroAsset("mouse-outline")} alt="" width={22} height={38} />
+        </span>
+        <img className="downlink-arrow downlink-wipe" src={heroAsset("arrow-down")} alt="" width={9} height={28} />
+      </a>
     </section>
 
     <Showcase locale={locale} setFilmOpen={handleFilm} />

@@ -33,7 +33,7 @@ test("exports a complete static homepage", async () => {
     /<title>Ash Arms II: The Darkside of the Moon \| Official Site<\/title>/,
   );
   assert.match(html, /在月之背面，重启战争。/);
-  assert.match(html, /<p class="platform-tag"><i><\/i>-可变型3D美少女机娘-TPS联机-共斗PVE-<\/p>/);
+  assert.ok(html.includes('<p class="platform-tag">可变型3D美少女机娘/TPS联机/共斗PVE</p>'));
   assert.match(html, /https:\/\/x\.com\/Asharms2_Staff/);
   assert.match(html, /https:\/\/www\.youtube\.com\/@Asharms2/);
   assert.match(html, /ZH/);
@@ -63,6 +63,8 @@ test("includes the static files required by the homepage", async () => {
     access(new URL("favicon.png", clientRoot)),
     access(new URL("media/hero.jpg", clientRoot)),
     access(new URL("media/logo.png", clientRoot)),
+    access(new URL("media/home-hero/title.png", clientRoot)),
+    access(new URL("media/home-hero/recruit-hover.png", clientRoot)),
     access(new URL(".github/workflows/deploy-pages.yml", projectRoot)),
   ]);
 });
@@ -88,4 +90,19 @@ test("ships every film, world chapter and unit detail used by the showcase", asy
     assert.ok(html.includes(address), address);
     assert.ok(!html.includes("mailto:" + address), address);
   }
+});
+
+test("ships the on-demand dolls media with all sixty angles", async () => {
+  const root = new URL("media/dolls/v1/", clientRoot);
+  const files = ["selected", "stage", "role", "left", "left-hover", "right", "right-hover"]
+    .map(name => "ui/" + name + ".webp");
+  for (const unit of ["abrams", "marder", "a10"]) {
+    files.push(...["card.webp", "card-hover.webp", "name.webp", "mobile.webp",
+      "mobile-selected.webp", "portrait.png", "intro.webp"].map(file => unit + "/" + file));
+    files.push(...Array.from({length: 60}, (_, i) =>
+      unit + "/arms-" + String(i).padStart(3, "0") + ".webp"));
+  }
+  await Promise.all(files.map(file => access(new URL(file, root))));
+  const html = await readFile(new URL("home/index.html", clientRoot), "utf8");
+  assert.doesNotMatch(html, new RegExp("media/dolls/v1/[^\" ]+/(?:intro|arms-[0-9]+)[.]webp"));
 });

@@ -1,0 +1,320 @@
+.official .dolls-field {
+  --doll-p: calc(100cqw / 1920);
+  container-type: inline-size;
+  display: block;
+  min-height: calc(100svh - 72px);
+  overflow: hidden;
+  padding: 0;
+  background: #030507;
+}
+
+.dolls-field .dolls-backdrop { opacity: .24; object-position: 50% 32%; }
+.dolls-field::after {
+  background:
+    repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 4px),
+    linear-gradient(0deg, #000 3%, #000a 30%, transparent 70%),
+    linear-gradient(90deg, #0005, transparent 62%);
+}
+
+.dolls-heading {
+  position: absolute;
+  z-index: 8;
+  top: calc(72 * var(--doll-p));
+  right: calc(86 * var(--doll-p));
+  left: calc(157 * var(--doll-p));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(45 * var(--doll-p));
+}
+.dolls-heading > span {
+  align-self: center;
+  flex: 1;
+  color: var(--yellow);
+  border-bottom: 1px solid #e5eeeccc;
+  padding-bottom: calc(6 * var(--doll-p));
+  text-align: right;
+  font: 800 max(8px, calc(11 * var(--doll-p)))/1 Arial, sans-serif;
+}
+.dolls-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: calc(76 * var(--doll-p));
+  font-weight: 850;
+  line-height: .99;
+  letter-spacing: -.045em;
+  text-align: right;
+}
+
+.dolls-deck {
+  --slot-abrams: 167;
+  --slot-marder: 493;
+  --slot-a10: 639;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1005;
+}
+
+.dolls-deck[data-unit="abrams"] {
+  --portrait-x: 68; --portrait-y: 147;
+  --machine-x: 855; --machine-y: 16; --machine-w: 1000;
+  --name-x: 239; --name-y: 751; --name-w: 956;
+}
+.dolls-deck[data-unit="marder"] {
+  --slot-marder: 335;
+  --portrait-x: 223; --portrait-y: 147;
+  --machine-x: 1031; --machine-y: 198; --machine-w: 650;
+  --name-x: 314; --name-y: 743; --name-w: 842;
+}
+.dolls-deck[data-unit="a10"] {
+  --slot-marder: 313; --slot-a10: 534;
+  --portrait-x: 347; --portrait-y: 144;
+  --machine-x: 925; --machine-y: 17; --machine-w: 820;
+  --name-x: 174; --name-y: 749; --name-w: 1020;
+}
+.dolls-deck::after {
+  position: absolute;
+  right: calc(495 * var(--doll-p));
+  bottom: calc(40 * var(--doll-p));
+  left: calc(102 * var(--doll-p));
+  height: 1px;
+  background: #e5eeeccc;
+  content: "";
+  pointer-events: none;
+}
+
+.dolls-turntable { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.dolls-stage-art,
+.dolls-machine {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+.dolls-stage-art {
+  top: calc(197 * var(--doll-p));
+  left: calc(982 * var(--doll-p));
+  width: calc(822 * var(--doll-p));
+}
+.dolls-machine {
+  top: calc(var(--machine-y) * var(--doll-p));
+  left: calc(var(--machine-x) * var(--doll-p));
+  width: calc(var(--machine-w) * var(--doll-p));
+  animation: dolls-fade-in .32s ease both;
+}
+
+.dolls-turn,
+.dolls-detail-hit {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #d8faf9;
+}
+.dolls-turn {
+  --dolls-hit-scale: .65;
+  --dolls-hit-height: 590;
+  top: calc(493.5 * var(--doll-p));
+  left: calc(var(--dolls-arrow-x) * var(--doll-p));
+  width: calc(var(--dolls-hit-width) * var(--dolls-hit-scale) * var(--doll-p));
+  height: calc(var(--dolls-hit-height) * var(--dolls-hit-scale) * var(--doll-p));
+  transform: translate(-50%, -50%);
+}
+.dolls-turn--left { --dolls-arrow-x: 909; --dolls-hit-width: 365; }
+.dolls-turn--right { --dolls-arrow-x: 1768; --dolls-hit-width: 347; }
+.dolls-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  width: calc(120 * var(--doll-p));
+  height: calc(167 * var(--doll-p));
+  background: var(--dolls-arrow) center / contain no-repeat;
+  pointer-events: none;
+}
+.dolls-turn:is(:hover, :focus-visible, :active) .dolls-arrow { background-image: var(--dolls-arrow-hover); }
+
+.dolls-detail-hit {
+  top: calc(195 * var(--doll-p));
+  left: calc(1214 * var(--doll-p));
+  width: calc(267 * var(--doll-p));
+  height: calc(590 * var(--doll-p));
+  cursor: zoom-in !important;
+}
+.dolls-detail-hit span {
+  position: absolute;
+  right: calc(12 * var(--doll-p));
+  bottom: calc(12 * var(--doll-p));
+  opacity: 0;
+  transition: opacity .2s;
+}
+.dolls-detail-hit:is(:hover, :focus-visible) span { opacity: .75; }
+
+.dolls-cards { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.dolls-card {
+  position: absolute;
+  top: calc(212 * var(--doll-p));
+  left: calc(var(--slot) * var(--doll-p));
+  width: calc(138 * var(--doll-p));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+.dolls-card--abrams { --slot: var(--slot-abrams); }
+.dolls-card--marder { --slot: var(--slot-marder); }
+.dolls-card--a10 { --slot: var(--slot-a10); }
+.dolls-card img { display: block; width: 100%; height: auto; }
+.dolls-card.is-selected {
+  top: calc(125 * var(--doll-p));
+  left: calc((var(--slot) - 21) * var(--doll-p));
+  width: calc(284 * var(--doll-p));
+}
+.dolls-card:not(.is-selected):is(:hover, :focus-visible)::after {
+  position: absolute;
+  inset: 0;
+  background: var(--dolls-card-hover) center / 100% 100% no-repeat;
+  content: "";
+}
+.dolls-portrait {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--portrait-y) * var(--doll-p));
+  left: calc(var(--portrait-x) * var(--doll-p));
+  width: calc(550 * var(--doll-p));
+  aspect-ratio: 550 / 800;
+  pointer-events: none;
+}
+.dolls-portrait > :is(canvas, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.dolls-portrait canvas:not([hidden]) + img { visibility: hidden; }
+.dolls-cards, .dolls-portrait { transition: opacity .135s ease; }
+.dolls-deck[data-switching="true"] :is(.dolls-cards, .dolls-portrait) { opacity: 0; }
+
+.dolls-name {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--name-y) * var(--doll-p));
+  left: calc(var(--name-x) * var(--doll-p));
+  width: calc(var(--name-w) * var(--doll-p));
+  margin: 0;
+  pointer-events: none;
+  animation: dolls-name-in .34s ease both;
+}
+.dolls-name img, .dolls-role > img { display: block; width: 100%; height: auto; }
+.dolls-role {
+  position: absolute;
+  z-index: 4;
+  top: calc(806 * var(--doll-p));
+  left: calc(889 * var(--doll-p));
+  width: calc(970 * var(--doll-p));
+  color: #f4efd6;
+  pointer-events: none;
+  animation: dolls-fade-in .32s ease both;
+}
+.dolls-role-label, .dolls-role-caption {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  font-family: "Microsoft YaHei", "Yu Gothic", Arial, sans-serif;
+}
+.dolls-role-label {
+  inset: 8% auto auto 34%;
+  width: 26.3%;
+  height: 39.5%;
+  padding-inline: calc(14 * var(--doll-p));
+  font-size: max(10px, calc(32 * var(--doll-p)));
+  font-weight: 750;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.locale-zh .dolls-role-label { letter-spacing: .24em; }
+:is(.locale-en, .locale-ru) .dolls-role-label { font-size: max(10px, calc(23 * var(--doll-p))); }
+.dolls-role-caption {
+  inset: 6% auto auto 64.5%;
+  width: 20.5%;
+  height: 26%;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: max(6px, calc(12 * var(--doll-p)));
+  letter-spacing: .38em;
+}
+
+@keyframes dolls-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dolls-name-in {
+  from { opacity: 0; transform: translateX(calc(-14 * var(--doll-p))); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 920px) {
+  .official .dolls-field { --doll-p: calc(100cqw / 1080); min-height: calc(100svh - 61px); }
+  .dolls-field .dolls-backdrop {
+    height: calc(1280 * var(--doll-p));
+    object-position: 51% top;
+    mask-image: linear-gradient(#000 61%, transparent);
+  }
+  .dolls-heading {
+    top: calc(73 * var(--doll-p));
+    right: calc(70 * var(--doll-p));
+    left: 0;
+    gap: calc(45 * var(--doll-p));
+  }
+  .dolls-heading h2 { font-size: calc(73 * var(--doll-p)); }
+  .dolls-deck { min-height: 0; aspect-ratio: 1080 / 1510; }
+  .dolls-deck::after { display: none; }
+
+  .dolls-deck[data-unit="abrams"] {
+    --machine-x: 150; --machine-y: 127; --machine-w: 876;
+    --name-x: 94; --name-y: 850; --name-w: 868;
+  }
+  .dolls-deck[data-unit="marder"] {
+    --machine-x: 234; --machine-y: 239; --machine-w: 631;
+    --name-x: 146; --name-y: 850; --name-w: 634;
+  }
+  .dolls-deck[data-unit="a10"] {
+    --machine-x: 174; --machine-y: 146; --machine-w: 690;
+    --name-x: 77; --name-y: 850; --name-w: 926;
+  }
+
+  .dolls-stage-art { top: calc(239 * var(--doll-p)); left: calc(192 * var(--doll-p)); width: calc(795 * var(--doll-p)); }
+  .dolls-turn {
+    --dolls-hit-height: 555;
+    top: calc(525.5 * var(--doll-p));
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .dolls-turn--left { --dolls-arrow-x: 122; --dolls-hit-width: 197; }
+  .dolls-turn--right { --dolls-arrow-x: 952; --dolls-hit-width: 196; }
+  .dolls-detail-hit {
+    top: calc(232 * var(--doll-p));
+    left: calc(259 * var(--doll-p));
+    width: calc(557 * var(--doll-p));
+    height: calc(555 * var(--doll-p));
+  }
+  .dolls-role {
+    top: calc(1034 * var(--doll-p));
+    left: calc(259 * var(--doll-p));
+    width: calc(728 * var(--doll-p));
+  }
+  .dolls-role-label {
+    font-size: max(10px, calc(28 * var(--doll-p)));
+    padding-inline: calc(12 * var(--doll-p));
+  }
+  :is(.locale-en, .locale-ru) .dolls-role-label { font-size: max(8px, calc(20 * var(--doll-p))); }
+  .dolls-role-caption { font-size: max(5px, calc(11 * var(--doll-p))); letter-spacing: .24em; }
+
+  .dolls-cards {
+    inset: calc(1244 * var(--doll-p)) calc(89 * var(--doll-p)) auto calc(96 * var(--doll-p));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(26 * var(--doll-p));
+  }
+  .dolls-card,
+  .dolls-card.is-selected {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 44px;
+  }
+}

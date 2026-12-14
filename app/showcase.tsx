@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { content, interfaceCopy, media, type Locale } from "./content";
 import chapters from "./world.json";
+import Dolls, { type DollUnit } from "./dolls";
 
 export function Overlay({ title, closeLabel, onClose, children }: {
   title: string; closeLabel: string; onClose: () => void; children: ReactNode;
@@ -51,11 +52,6 @@ export function AmbientVideo({ file, poster, className }: { file: string; poster
 }
 
 const newsImages = ["hero.jpg", "ground.jpg", "combat-a.jpg"];
-const units = [
-  { name: "M1A1HC Abrams", short: "Abrams", id: "abrams", role: "tank", detail: "abrams-hangar.jpg" },
-  { name: "Marder 1", short: "Marder 1", id: "marder", role: "ifv", detail: "marder-hangar.jpg" },
-  { name: "A-10 Thunderbolt II", short: "A-10", id: "a10", role: "air", detail: "a10-hangar.jpg" },
-] as const;
 const films = [
   { id: "film-gameplay", title: "gameplay", background: 4 },
   { id: "film-tgs", title: "tgs", background: 6 },
@@ -80,13 +76,12 @@ export default function Showcase({ locale, setFilmOpen }: { locale: Locale; setF
   const [filter, setFilter] = useState(-1);
   const [storyIndex, setStoryIndex] = useState(0);
   const [chapterIndex, setChapterIndex] = useState(0);
-  const [unitIndex, setUnitIndex] = useState(0);
+  const [detailUnit, setDetailUnit] = useState<DollUnit | null>(null);
   const [filmIndex, setFilmIndex] = useState(0);
   const [panel, setPanel] = useState<Panel>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const story = stories[storyIndex];
   const chapter = chapters[locale][chapterIndex];
-  const unit = units[unitIndex];
   const film = films[filmIndex];
   const previousFilm = (filmIndex + films.length - 1) % films.length;
   const nextFilm = (filmIndex + 1) % films.length;
@@ -140,19 +135,7 @@ export default function Showcase({ locale, setFilmOpen }: { locale: Locale; setF
       </div>
     </section>
 
-    <section id="dolls" className="field-section dolls-field">
-      <Heading title={ui.dolls} english="DOLLS" />
-      <SectionArt image={3} />
-      <div className="unit-layout" data-reveal>
-        <div className="unit-copy"><span className="role-chip">{ui[unit.role]}</span><h3 key={unit.id}>{unit.name}</h3>
-          <div className="unit-select">{units.map((u,i) => <button key={u.id} aria-pressed={unitIndex===i} onClick={() => setUnitIndex(i)}>
-            <img src={media(u.id+"-portrait.png")} alt="" loading="lazy"/><span>{u.short}</span></button>)}</div>
-        </div>
-        <button className="unit-detail frame" onClick={() => setPanel("unit")} aria-label={ui.hangar+" · "+unit.name}>
-          <img key={unit.id} src={media(unit.detail)} alt={unit.name} loading="lazy"/><span className="zoom-mark">⤢</span>
-        </button>
-      </div>
-    </section>
+    <Dolls locale={locale} onOpenDetail={unit => { setDetailUnit(unit); setPanel("unit"); }} />
     <section id="media" className="field-section film-field">
       <Heading title={ui.films} english="FILMS" />
       <SectionArt image={film.background} />
@@ -171,9 +154,9 @@ export default function Showcase({ locale, setFilmOpen }: { locale: Locale; setF
         </div>
       </div>
     </section>
-    {panel && <Overlay title={panel==="film"?ui[film.title]:panel==="unit"?unit.name:panel==="news"?story.title:ui.news} closeLabel={ui.close} onClose={closePanel}>
+    {panel && <Overlay title={panel==="film"?ui[film.title]:panel==="unit"?detailUnit?.name ?? ui.hangar:panel==="news"?story.title:ui.news} closeLabel={ui.close} onClose={closePanel}>
       {panel==="film" && <video className="full-player" controls playsInline autoPlay src={media(film.id+".mp4")} poster={media(film.id+".jpg")} />}
-      {panel==="unit" && <img className="full-unit" src={media(unit.detail)} alt={unit.name} />}
+      {panel==="unit" && detailUnit && <img className="full-unit" src={media(detailUnit.id + "-hangar.jpg")} alt={detailUnit.name} />}
       {panel==="news" && <article className="brief"><time>{story.date} · {story.tag}</time><p>{story.summary}</p></article>}
       {panel==="all" && <div className="story-list">{stories.map((s,i) => <button key={i} onClick={() => openNews(i)}><time>{s.date}</time><strong>{s.title}</strong></button>)}</div>}
     </Overlay>}

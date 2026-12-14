@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./home-hero.css";
 import "./showcase.css";
+import "./dolls.css";
 
 export const dynamic = "force-static";
 

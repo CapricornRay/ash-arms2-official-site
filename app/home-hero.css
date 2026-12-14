@@ -1,0 +1,341 @@
+.landing {
+  isolation: isolate;
+  position: relative;
+  min-height: max(620px, 100svh);
+  overflow: hidden;
+}
+
+.landing-content {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: field-appear .8s ease both;
+}
+
+.game-logo {
+  position: absolute;
+  top: 32.4%;
+  left: 50%;
+  margin-top: -12px;
+  width: min(36.3vw, 67svh, 688px);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.landing-copy {
+  position: absolute;
+  bottom: 16.6%;
+  left: 50%;
+  width: min(calc(100% - 44px), 1000px);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.landing-title {
+  margin: 0;
+  color: #fff4b6;
+  font-size: clamp(22px, 2.05vw, 40px);
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: .12em;
+  text-shadow: 0 0 12px #dc842e;
+  text-wrap: balance;
+}
+
+.landing-title-art {
+  position: relative;
+  display: block;
+  width: clamp(230px, 26.84vw, 509px);
+  aspect-ratio: 509 / 64;
+  margin-inline: auto;
+}
+
+.landing-title-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landing-title-glow {
+  opacity: .9;
+  animation: landing-title-flicker 5.4s linear infinite;
+}
+
+@keyframes landing-title-flicker {
+  0%, 71%, 88%, 100% { opacity: .9; }
+  73%, 79%, 85% { opacity: .45; }
+  75%, 81%, 87% { opacity: 1; }
+}
+
+.platform-tag {
+  margin: clamp(14px, 2.5svh, 26px) 0 0;
+  color: #919191;
+  font: 400 clamp(9px, .64vw, 12px)/1.25 "Microsoft YaHei", "Yu Gothic", Arial, sans-serif;
+  letter-spacing: .16em;
+  text-wrap: balance;
+}
+
+.locale-zh .platform-tag {
+  padding-inline-start: 1.8em;
+  letter-spacing: 1.8em;
+}
+
+.landing-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.35vw, 45px);
+  width: min(100%, clamp(340px, 32.82vw, 623px));
+  margin: clamp(22px, 5.4svh, 56px) auto 0;
+}
+
+.landing .landing-cta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  aspect-ratio: 291 / 52;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 0;
+  background: #364348e0;
+  color: #cbf8fa;
+  font-size: clamp(12px, .94vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: auto;
+}
+
+.landing .landing-cta--recruit {
+  background: #c4f8ff;
+  color: #17313a;
+  box-shadow: 0 0 20px #0084ff99, inset 0 0 7px #397e96;
+}
+
+.landing .landing-cta:not(.has-art):is(:hover, :focus-visible) {
+  color: #f0fbff;
+  background: #276375;
+}
+
+.landing .landing-cta.has-art {
+  background: none;
+  box-shadow: none;
+}
+
+.hero-text-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-swap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-swap img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .12s ease;
+}
+
+.hero-swap-hover,
+.landing :is(a, button):is(:hover, :focus-visible) .hero-swap-base {
+  opacity: 0;
+}
+
+.landing :is(a, button):is(:hover, :focus-visible) .hero-swap-hover {
+  opacity: 1;
+}
+
+.landing-cta--recruit .hero-swap {
+  inset: 50% auto auto 50%;
+  width: 128%;
+  aspect-ratio: 367 / 129;
+  transform: translate(-50%, -50%);
+}
+
+.community-rail {
+  position: absolute;
+  top: 44.2%;
+  right: clamp(18px, 4vw, 76px);
+  z-index: 2;
+  width: clamp(45px, 2.9vw, 55px);
+  transform: translateY(-50%);
+}
+
+.community-rail .rail-toggle {
+  display: none;
+}
+
+.community-links {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: clamp(280px, 37svh, 383px);
+  padding-top: clamp(12px, 3svh, 30px);
+}
+
+.community-backplate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.community-links a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(43px, 5.85svh, 60px);
+}
+
+.community-icon {
+  position: relative;
+  inset: auto;
+  width: clamp(30px, 1.9vw, 36px);
+  aspect-ratio: 1;
+}
+
+.community-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 21px);
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  width: 129px;
+  height: 24px;
+  padding-inline: 10px;
+  color: #fbffb6;
+  font: 400 12px/1 "Microsoft YaHei", "Yu Gothic", Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.community-links a:is(:hover, :focus-visible) .community-tooltip {
+  opacity: 1;
+}
+
+.community-label-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.community-tooltip > span {
+  position: relative;
+}
+
+.community-lamp {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 2px);
+  transform: translateY(-50%);
+}
+
+.community-links a:is(:hover, :focus-visible) .community-lamp {
+  animation: community-double-flash 1.85s linear infinite;
+}
+
+@keyframes community-double-flash {
+  0%, 23%, 100% { opacity: 1; }
+  6%, 17% { opacity: .28; }
+  11% { opacity: .95; }
+}
+
+.downlink {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 4svh, 42px);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: clamp(6px, .96svh, 10px);
+  width: 48px;
+  transform: translateX(-50%);
+}
+
+.downlink-mouse {
+  position: relative;
+  display: block;
+  width: clamp(18px, 1.16vw, 22px);
+  aspect-ratio: 22 / 38;
+}
+
+.downlink-mouse img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.downlink-fill {
+  clip-path: inset(0 0 100%);
+  animation: landing-scroll-fill 2.15s ease-in-out infinite;
+}
+
+.downlink-arrow {
+  width: clamp(7px, .48vw, 9px);
+  height: auto;
+}
+
+.downlink-wipe {
+  animation: landing-scroll-wipe 2.15s ease-in-out infinite;
+}
+
+.downlink-arrow {
+  animation-delay: .33s;
+}
+
+@keyframes landing-scroll-wipe {
+  0%, 12% { clip-path: inset(0); }
+  58%, 99.9% { clip-path: inset(100% 0 0); }
+  100% { clip-path: inset(0); }
+}
+
+@keyframes landing-scroll-fill {
+  0%, 12%, 100% { clip-path: inset(0 0 100%); }
+  58%, 99.9% { clip-path: inset(0); }
+}
+
+@media (max-width: 600px) {
+  .landing { min-height: max(580px, 100svh); }
+  .game-logo { width: min(116vw, 540px); top: 32%; }
+  .landing-copy { bottom: 18%; width: calc(100% - 36px); }
+  .landing-title-art { width: min(86vw, 380px); }
+  .locale-zh .platform-tag { padding-inline-start: .4em; letter-spacing: .4em; }
+  .landing-actions { margin-top: clamp(24px, 5svh, 42px); }
+  .landing .landing-cta { min-height: 44px; }
+  .community-rail { top: 80px; right: 18px; width: 44px; transform: none; }
+  .community-rail .rail-toggle { display: block; width: 44px; min-height: 44px; padding: 0; }
+  .community-rail:not(.expanded) .community-links { display: none; }
+  .community-links { height: auto; margin-top: 5px; padding: 4px 0; }
+  .community-links a { height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-title-glow,
+  .landing .downlink-wipe,
+  .landing .downlink-fill,
+  .community-links a:is(:hover, :focus-visible) .community-lamp {
+    animation-name: none;
+  }
+}
