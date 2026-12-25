@@ -432,9 +432,9 @@ export const content = {
 } as const;
 
 
-// Fill in the recruitment URL when the questionnaire opens.
+// Use the public fill link. Clear it when recruitment closes.
 export const siteLinks = {
-  questionnaire: "",
+  questionnaire: "https://wj.qq.com/s2/29186774/ymu0/",
   company: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/embers/`,
 };
 
@@ -446,6 +446,7 @@ export const interfaceCopy = {
     "dolls": "作战单位",
     "films": "官方影像",
     "recruit": "参与测试",
+    "recruitInfo": "本次线上共斗测试面向年满 18 周岁、能在中国大陆使用 Windows 电脑的玩家。\n填写问卷约需 5 分钟，同一邮箱只计一次报名。",
     "pending": "测试招募问卷正在准备中，开放后可在此填写。",
     "apply": "填写招募问卷",
     "about": "关于我们",

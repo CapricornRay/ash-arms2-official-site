@@ -207,8 +207,12 @@ export default function Home() {
       <p>{copy.footer.rights}</p>
     </footer>
     {recruitOpen && <Overlay title={ui.recruit} closeLabel={ui.close} onClose={() => setRecruitOpen(false)}>
-      <div className="brief">{siteLinks.questionnaire?
-        <a className="primary-action" href={siteLinks.questionnaire} target="_blank" rel="noreferrer">{ui.apply} ↗</a>:<p role="status">{ui.pending}</p>}</div>
+      <div className="brief">
+        {locale === "zh" && siteLinks.questionnaire ? <>
+          <p>{interfaceCopy.zh.recruitInfo}</p>
+          <a className="primary-action" href={siteLinks.questionnaire} hrefLang="zh-CN" target="_blank" rel="noreferrer">{ui.apply} ↗</a>
+        </> : <p role="status">{ui.pending}</p>}
+      </div>
     </Overlay>}
   </main>;
 }

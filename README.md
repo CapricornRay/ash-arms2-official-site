@@ -15,7 +15,7 @@
 - 官方 X、YouTube、Bilibili、微博、小红书入口
 - 所有图片均为项目素材的网页优化副本
 
-招募问卷完成后，将其正式 URL 填入 `app/content.ts` 的 `siteLinks.questionnaire`。为空时首页显示待开放说明。日文企业站完成后，将其正式 URL 填入同处的 `siteLinks.company`。
+中文首页的「参与测试」使用 `app/content.ts` 中的 `siteLinks.questionnaire`。先用未登录的浏览器验证问卷能填写，再配置公开作答链接。地址为空时，所有语言均显示待开放说明。配置后也只有中文首页显示报名入口。`siteLinks.company` 指向日文企业站。
 
 官网根路径是独立的月面遥测启动页，预载首页标志和海报后进入 `/home/`。直接访问 HOME 或站内锚点也可打开相应内容。启动页以经纬线绘制旋转月球，背景主等高线和球面月盆轮廓取自 NASA Scientific Visualization Studio 的 [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) 月球高程图（LRO/LOLA，Ernie Wright）。
 
