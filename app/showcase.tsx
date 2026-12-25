@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { content, interfaceCopy, media, type Locale } from "./content";
+import { interfaceCopy, media, type Locale } from "./content";
+import type { Story } from "./news/catalog";
+import { NewsFeed } from "./news/feeds";
 import chapters from "./world.json";
 import Dolls, { type DollUnit } from "./dolls";
 
@@ -51,7 +53,6 @@ export function AmbientVideo({ file, poster, className }: { file: string; poster
   return <video className={className} ref={ref} poster={media(poster)} muted loop playsInline preload="none" aria-hidden="true" />;
 }
 
-const newsImages = ["hero.jpg", "ground.jpg", "combat-a.jpg"];
 const films = [
   { id: "film-gameplay", title: "gameplay", background: 4 },
   { id: "film-tgs", title: "tgs", background: 6 },
@@ -68,24 +69,19 @@ function Heading({ title, english }: { title: string; english: string }) {
   </header>;
 }
 
-type Panel = "all" | "news" | "unit" | "film" | null;
+type Panel = "unit" | "film" | null;
 
-export default function Showcase({ locale, setFilmOpen }: { locale: Locale; setFilmOpen: (open: boolean) => void }) {
+export default function Showcase({ locale, stories, setFilmOpen }: { locale: Locale; stories: Story[]; setFilmOpen: (open: boolean) => void }) {
   const ui = interfaceCopy[locale];
-  const stories = content[locale].news.items;
-  const [filter, setFilter] = useState(-1);
-  const [storyIndex, setStoryIndex] = useState(0);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [detailUnit, setDetailUnit] = useState<DollUnit | null>(null);
   const [filmIndex, setFilmIndex] = useState(0);
   const [panel, setPanel] = useState<Panel>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const story = stories[storyIndex];
   const chapter = chapters[locale][chapterIndex];
   const film = films[filmIndex];
   const previousFilm = (filmIndex + films.length - 1) % films.length;
   const nextFilm = (filmIndex + 1) % films.length;
-  const categoryIndices = stories.map((_, i) => i).filter(i => stories.findIndex(s => s.tag === stories[i].tag) === i);
 
   function turnChapter(direction: number) {
     setChapterIndex(i => (i + direction + chapters[locale].length) % chapters[locale].length);
@@ -95,25 +91,12 @@ export default function Showcase({ locale, setFilmOpen }: { locale: Locale; setF
     setPanel(null);
   }
   function openFilm() { setFilmOpen(true); setPanel("film"); }
-  const openNews = (index: number) => { setStoryIndex(index); setPanel("news"); };
   return <>
     <section id="news" className="field-section news-field">
       <Heading title={ui.news} english="NEWS" />
       <SectionArt image={1} />
       <div className="news-layout" data-reveal>
-        <div>
-          <div className="filters" aria-label={ui.news}>{[-1,...categoryIndices].map(i =>
-            <button key={i} aria-pressed={filter === i} onClick={() => { setFilter(i); setStoryIndex(i < 0 ? 0 : i); }}>{i === -1 ? ui.latest : stories[i].tag}</button>)}</div>
-          <div className="story-list">{stories.map((item,i) => (filter < 0 || item.tag === stories[filter].tag) &&
-            <button key={i} className={storyIndex === i ? "is-current" : ""} onMouseEnter={() => setStoryIndex(i)} onFocus={() => setStoryIndex(i)} onClick={() => openNews(i)}>
-              <span><small>{item.tag}</small><time>{item.date}</time></span><strong>{item.title}</strong>
-            </button>)}</div>
-          <button className="text-action" onClick={() => setPanel("all")}>{ui.more} <b>↗</b></button>
-        </div>
-        <button className="news-cover frame" onClick={() => openNews(storyIndex)} aria-label={story.title}>
-          <img key={storyIndex} src={media(newsImages[storyIndex])} alt="" loading="lazy" />
-          <span className="cover-caption">{story.title}<b>↗</b></span>
-        </button>
+        <NewsFeed key={locale} stories={stories} locale={locale} />
       </div>
     </section>
 
@@ -154,11 +137,9 @@ export default function Showcase({ locale, setFilmOpen }: { locale: Locale; setF
         </div>
       </div>
     </section>
-    {panel && <Overlay title={panel==="film"?ui[film.title]:panel==="unit"?detailUnit?.name ?? ui.hangar:panel==="news"?story.title:ui.news} closeLabel={ui.close} onClose={closePanel}>
+    {panel && <Overlay title={panel==="film"?ui[film.title]:detailUnit?.name ?? ui.hangar} closeLabel={ui.close} onClose={closePanel}>
       {panel==="film" && <video className="full-player" controls playsInline autoPlay src={media(film.id+".mp4")} poster={media(film.id+".jpg")} />}
       {panel==="unit" && detailUnit && <img className="full-unit" src={media(detailUnit.id + "-hangar.jpg")} alt={detailUnit.name} />}
-      {panel==="news" && <article className="brief"><time>{story.date} · {story.tag}</time><p>{story.summary}</p></article>}
-      {panel==="all" && <div className="story-list">{stories.map((s,i) => <button key={i} onClick={() => openNews(i)}><time>{s.date}</time><strong>{s.title}</strong></button>)}</div>}
     </Overlay>}
   </>;
 }

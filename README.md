@@ -66,8 +66,28 @@ npm.cmd test
 Remove-Item Env:GITHUB_ACTIONS
 ```
 
+## 更新「最新动态」
+
+在 [app/news/articles.ts](app/news/articles.ts) 的 `articles` 数组内增加一篇稿件即可。列表、封面、文章和分享信息会在构建时生成。配图放在 `public/media/`，使用独立文件名，建议 16∶9 横图，人物或载具放在画面中部。请勿覆盖其他页面共用的图片。
+
+1. 参照 `gameplay-reveal` 填写一条记录。`slug` 使用小写英文、数字和连字符，全站唯一，发布后保留原值。修改标题或调整置顶不会改变原链接。
+2. `date` 使用 `YYYY-MM-DD`，只负责展示和排序，没有定时发布功能。`category` 可用 `important`（重要）、`dev`（开发日志）、`film`（影像）、`event`（活动）或 `lore`（世界观）。`cover` 为相对 `public/media/` 的文件名。
+3. `editions` 只放准备发布的语种，支持 `zh`、`en`、`ja`、`ko`、`ru`。每种语言都填写 `title`、`summary` 和 `body`，可单独指定 `pinned: true` 和 `cover`。缺少译文的语言不会列出或生成该文。首页按置顶优先、日期从新到旧显示，全部和各分类最多各 4 条。独立列表每页 6 条。
+4. `body` 按数组顺序显示，字符串是一段正文。可插入 `{ heading: "小标题" }`、`{ image: "示例.webp", caption: "图注" }`、`{ video: "示例.mp4", poster: "封面.jpg", caption: "视频说明" }` 或 `{ href: "https://…", label: "链接文字" }`。不要粘贴 HTML。长图和多页概念册可用 `{ gallery: ["news/01.webp", "news/02.webp"], caption: "展开阅读" }`，参照 `cm108` 和 `gameplay-faq`。
+5. 需要按钮时，在译文中添加 `action: "steam"` 或中文限定的 `action: "apply"`。链接从 `app/content.ts` 的 `siteLinks` 读取。问卷关闭时清空 `questionnaire`，并改写或取消置顶过期公告。不要把管理链接、答卷或联系方式名单写入新闻。
+6. 日文稿需同步到企业站时，才在文章顶层添加 `corporate: "NEWS"` 或 `corporate: "PRODUCTS"`。企业站按时间排序，不继承游戏站置顶状态。
+
+**官号稿件**沿用原帖日期。同一天的动态将发布时间较晚的放在前面。中文根据[哔哩哔哩官号](https://space.bilibili.com/3546856793573803/dynamic)整理，日文、英文、韩文和俄文根据 [X 官号](https://x.com/Asharms2_Staff)的原创内容整理和翻译。保留原图中的文字，在正文提供对应语言的内容。仅收录官号自己的图文和视频，引用其他账号时只摘取官号自己发布的部分。历史活动标明是否已结束。
+
+在稿件顶层的 `sources.bilibili` 和 `sources.x` 分别填对应平台的单条原帖网址，中文详情只展示前者，其余语种只展示后者。两地同日同内容可合用一条记录，如 `gameplay-reveal`。发帖日期或内容不同则分开记录，如 `cm108` 与 `c108-thanks`。站内独立稿件可省略 `sources`。官图静态保存在 `public/media/news/`，三个世界观封面取自同版 CM108 概念册的第 1、3、4 张。新增帖子需人工校对后在数据文件中更新，网站不会自动抓取。
+
+用 `npm.cmd run local` 查看 [中文首页动态](http://127.0.0.1:41733/home/?lang=zh#news)、[新闻列表](http://127.0.0.1:41733/news/zh/) 和 [文章示例](http://127.0.0.1:41733/news/zh/cm108/)。地址规则为 `/news/{语言}/{slug}/`，部署时自动加站点目录。复制链接会采用当前访问域名，本地预览链接只能在本机打开。
+
+发布前按上面的 GitHub Pages 构建命令运行测试。核对独立链接能刷新、封面与标题匹配、手机换行、分类与问卷语言。现有工作流在推送 `main` 后公开部署，未审定草稿应留在本地。
+
 ## 常用修改位置
 
+- 动态稿件、置顶与同步范围见 `app/news/articles.ts`，分类、排序、页数和链接见 `app/news/catalog.ts`。
 - 页面结构与交互：`app/home-client.tsx`
 - 静态路由入口：`app/page.tsx`
 - 五语文案、社区链接：`app/content.ts`
@@ -76,4 +96,4 @@ Remove-Item Env:GITHUB_ACTIONS
 - 标题、SEO、图标：`app/layout.tsx`
 - 图片素材：`public/media/`
 
-Steam 地址定义在 `app/home-client.tsx` 顶部的 `STEAM_URL`。如果正式商店地址发生变化，只需修改这一处。
+Steam 地址统一在 `app/content.ts` 的 `siteLinks.steam` 维护，首页和文章共用。

@@ -1,11 +1,11 @@
-import { content } from "../content";
-import { game } from "./data";
+import { articles } from "../news/articles";
+import { newsPath } from "../news/catalog";
 import type { Notice } from "./news-list";
 
-// Reuse published dates and titles from the Japanese edition of the game site.
-export const notices: Notice[] = content.ja.news.items.map(item => ({
-  category: item.tag === "重要" ? "PRODUCTS" : "NEWS",
-  title: item.title,
-  date: item.date,
-  href: game + (item.tag === "映像" ? "#media" : "#news"),
-}));
+// Corporate notices are opt-in and chronological, independent of game-site pins.
+export const notices: Notice[] = articles.flatMap(({ slug, date, corporate, editions }) =>
+  corporate && editions.ja ? [{
+    category: corporate, date: date.replaceAll("-", "."), title: editions.ja.title,
+    href: newsPath("ja", slug),
+  }] : []
+).sort((a, b) => b.date.localeCompare(a.date));

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { content, interfaceCopy, media, localeLabels, locales, siteLinks, socialLinks, type Locale } from "./content";
 import Showcase, { AmbientVideo, Overlay } from "./showcase";
+import type { Story } from "./news/catalog";
 
-const STEAM_URL = "https://store.steampowered.com/app/4483300/";
 const navigation = [
   ["home", "home", "HOME"], ["news", "news", "NEWS"], ["world", "world", "WORLD"],
   ["dolls", "dolls", "DOLLS"], ["media", "films", "FILMS"],
@@ -18,7 +18,7 @@ function HeroArtwork({ asset, className = "" }: { asset: string; className?: str
   </span>;
 }
 
-export default function Home() {
+export default function Home({ news }: { news: Record<Locale, Story[]> }) {
   const [locale, setLocale] = useState<Locale>("zh");
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -162,7 +162,7 @@ export default function Home() {
               {useChineseArtwork && <HeroArtwork asset="recruit" />}
             </button>
             <a className={"landing-cta landing-cta--steam" + (useChineseArtwork ? " has-art" : "")}
-              href={STEAM_URL} target="_blank" rel="noreferrer">
+              href={siteLinks.steam} target="_blank" rel="noreferrer">
               <span className={useChineseArtwork ? "hero-text-only" : undefined}>{copy.hero.primary}</span>
               {useChineseArtwork && <HeroArtwork asset="steam" />}
             </a>
@@ -194,7 +194,7 @@ export default function Home() {
       </a>
     </section>
 
-    <Showcase locale={locale} setFilmOpen={handleFilm} />
+    <Showcase stories={news[locale]} locale={locale} setFilmOpen={handleFilm} />
     <footer className="base-footer">
       <div className="studio-marks"><img src={media("embers.png")} alt="Embers Studio" loading="lazy"/><img src={media("goblin-cave.png")} alt="Goblin Cave" loading="lazy"/></div>
       <div className="footer-contact">

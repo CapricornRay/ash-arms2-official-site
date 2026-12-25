@@ -48,17 +48,6 @@ export const content = {
       stateValue: "预约开放",
       scroll: "向下查看作战简报",
     },
-    news: {
-      overline: "LATEST INTEL",
-      title: "最新动态",
-      description: "来自月面前线的开发进度、测试情报与官方影像。",
-      more: "查看全部动态",
-      items: [
-        { tag: "重要", date: "2026.07.13", title: "《灰烬战线2：月之暗面》Steam 预约现已开放", summary: "将游戏加入愿望单，第一时间获取测试与发行信息。" },
-        { tag: "开发日志", date: "2026.07.08", title: "月面载具系统：地形反馈、损伤模型与悬挂改造", summary: "从驾驶反馈到部位损伤，解析重装平台的战斗逻辑。" },
-        { tag: "影像", date: "2026.06.26", title: "首次公开实机演示：突入“永昼断崖”战区", summary: "地面机动、低空飞行与火控席位的多维战斗展示。" },
-      ],
-    },
     game: {
       overline: "COMBINED ARMS / GAMEPLAY",
       title: "多维战场",
@@ -126,17 +115,6 @@ export const content = {
       state: "Current Status",
       stateValue: "WISHLIST OPEN",
       scroll: "SCROLL FOR MISSION BRIEFING",
-    },
-    news: {
-      overline: "LATEST INTEL",
-      title: "Latest News",
-      description: "Development updates, test intelligence and transmissions from the lunar frontline.",
-      more: "View all news",
-      items: [
-        { tag: "Priority", date: "2026.07.13", title: "Ash Arms II: The Darkside of the Moon is now open for wishlisting", summary: "Add the game to your Steam wishlist for future test and release updates." },
-        { tag: "Dev Log", date: "2026.07.08", title: "Lunar vehicle systems: terrain, damage and suspension", summary: "A closer look at the combat logic behind our heavy platforms." },
-        { tag: "Media", date: "2026.06.26", title: "First gameplay reveal: Operation Daybreak Ridge", summary: "Ground mobility, low-altitude flight and direct fire-control gameplay." },
-      ],
     },
     game: {
       overline: "COMBINED ARMS / GAMEPLAY",
@@ -206,17 +184,6 @@ export const content = {
       stateValue: "予約受付中",
       scroll: "作戦ブリーフィングへ",
     },
-    news: {
-      overline: "LATEST INTEL",
-      title: "最新情報",
-      description: "月面最前線から届く開発進捗、テスト情報、公式映像。",
-      more: "ニュース一覧",
-      items: [
-        { tag: "重要", date: "2026.07.13", title: "『Ash Arms II: The Darkside of the Moon』Steam予約開始", summary: "ウィッシュリストに追加して、テストと発売情報を受け取ろう。" },
-        { tag: "開発通信", date: "2026.07.08", title: "月面車両システム：地形、損傷、サスペンション", summary: "重装プラットフォームの戦闘設計を紹介。" },
-        { tag: "映像", date: "2026.06.26", title: "初公開ゲームプレイ：デイブレイクリッジ作戦", summary: "地上機動、低空飛行、火器管制を一挙公開。" },
-      ],
-    },
     game: {
       overline: "COMBINED ARMS / GAMEPLAY",
       title: "多次元戦場",
@@ -284,17 +251,6 @@ export const content = {
       state: "현재 상태",
       stateValue: "예약 진행 중",
       scroll: "작전 브리핑 보기",
-    },
-    news: {
-      overline: "LATEST INTEL",
-      title: "최신 소식",
-      description: "달의 최전선에서 전해지는 개발 소식, 테스트 정보, 공식 영상입니다.",
-      more: "모든 소식 보기",
-      items: [
-        { tag: "중요", date: "2026.07.13", title: "『Ash Arms II: The Darkside of the Moon』 Steam 예약 시작", summary: "찜 목록에 추가하고 테스트와 출시 소식을 받아보세요." },
-        { tag: "개발 노트", date: "2026.07.08", title: "월면 차량 시스템: 지형, 손상, 서스펜션", summary: "중장갑 플랫폼의 전투 설계를 소개합니다." },
-        { tag: "영상", date: "2026.06.26", title: "첫 게임플레이 공개: 데이브레이크 리지 작전", summary: "지상 기동, 저공 비행, 화력 통제를 공개합니다." },
-      ],
     },
     game: {
       overline: "COMBINED ARMS / GAMEPLAY",
@@ -364,17 +320,6 @@ export const content = {
       stateValue: "ПРЕДЗАКАЗ ОТКРЫТ",
       scroll: "К БОЕВОМУ БРИФИНГУ",
     },
-    news: {
-      overline: "LATEST INTEL",
-      title: "Последние новости",
-      description: "Разработка, тестовые данные и официальные передачи с лунного фронта.",
-      more: "Все новости",
-      items: [
-        { tag: "Важно", date: "2026.07.13", title: "Ash Arms II: The Darkside of the Moon уже можно добавить в желаемое", summary: "Добавьте игру в список Steam, чтобы узнать о тестах и релизе." },
-        { tag: "Дневник", date: "2026.07.08", title: "Лунные машины: рельеф, повреждения и подвеска", summary: "Рассказываем о боевой логике тяжёлых платформ." },
-        { tag: "Медиа", date: "2026.06.26", title: "Первый показ геймплея: операция Daybreak Ridge", summary: "Наземное движение, полёт на малой высоте и прямое управление огнём." },
-      ],
-    },
     game: {
       overline: "COMBINED ARMS / GAMEPLAY",
       title: "Многомерное поле боя",
@@ -434,6 +379,7 @@ export const content = {
 
 // Use the public fill link. Clear it when recruitment closes.
 export const siteLinks = {
+  steam: "https://store.steampowered.com/app/4483300/",
   questionnaire: "https://wj.qq.com/s2/29186774/ymu0/",
   company: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/embers/`,
 };

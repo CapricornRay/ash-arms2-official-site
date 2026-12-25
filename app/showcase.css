@@ -79,13 +79,14 @@
 .filters { flex-wrap:wrap; margin:0 0 16px; }
 .filters button { background:transparent; color:#aeb7af; border:1px solid var(--rule); padding:6px 12px; font-size:13px; }
 .filters button[aria-pressed=true] { background:var(--yellow); color:#161810; border-color:var(--yellow); }
-.story-list button { display:grid; gap:8px; width:100%; color:var(--paper); text-align:left; border:0; border-bottom:1px solid var(--rule); padding:16px 3px; background:transparent; }
-.story-list button > span { display:flex; gap:16px; align-items:center; }
+.story-list a { display:grid; gap:8px; width:100%; color:var(--paper); text-align:left; border:0; border-bottom:1px solid var(--rule); padding:16px 3px; background:transparent; }
+.story-list a > span { display:flex; gap:16px; align-items:center; }
 .story-list small,.story-list time,.brief time { font-size:11px; letter-spacing:.08em; color:var(--steel); }
-.story-list button.is-current small,.story-list button:hover strong { color:var(--yellow); }
+.story-list a.is-current small,.story-list a:hover strong { color:var(--yellow); }
+.story-list strong, .news-cover .cover-caption { text-wrap:balance; overflow-wrap:anywhere; }
 .story-list strong { font-size:clamp(15px,1.16vw,20px); font-weight:600; line-height:1.5; }
 .text-action,.film-title { background:none; color:var(--paper); border:0; padding:0; }
-.text-action { margin-top:20px; font-size:14px!important; }
+.text-action { display:inline-block; margin-top:20px; font-size:14px!important; }
 .world-field,.film-field { background: radial-gradient(ellipse at 15% 48%,#1e2829,transparent 64%), #0d1112; }
 .world-layout { grid-template-columns:1.24fr 1fr; align-items:start; }
 .world-screen { align-self:center; touch-action:pan-y; }
@@ -186,3 +187,13 @@
   .film-stage { display: block; }
   .film-side { display: none; }
 }
+
+.story-list a:hover small, .news-field .text-action:hover { color: var(--yellow); }
+.story-list a > span, .dispatch-meta { flex-wrap:wrap; row-gap:5px; }
+.dispatch-meta { display:flex; align-items:center; gap:14px; font-size:13px; color:#c1c9c3; }
+.dispatch-meta time { font:12px/1.4 Consolas,monospace; letter-spacing:.08em; }
+.dispatch-meta small { font:inherit; }
+.dispatch-meta .pin-tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--yellow); }
+.pin-tag svg { width:13px; height:13px; fill:currentColor; transform:rotate(30deg); }
+.news-cover:hover .cover-caption { color:var(--yellow); }
+.news-field .filters button:hover { border-color:var(--yellow); }

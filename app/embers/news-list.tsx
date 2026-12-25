@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { game } from "./data";
+import { newsPath } from "../news/catalog";
 import { Arrow } from "./elements";
 
 export const categories = ["NEWS", "GALLERY", "GOODS", "PRODUCTS"] as const;
@@ -20,7 +20,7 @@ export function News({ items, filter = false }: { items: Notice[]; filter?: bool
         <time dateTime={date.replaceAll(".", "-")}>{date}</time>
         <span className="ec-tag" data-tag={category}>{category}</span>
         <span>{title}</span>
-        <Arrow direction={href.startsWith(game) ? "out" : "right"} />
+        <Arrow direction={href.startsWith(newsPath("ja")) ? "out" : "right"} />
       </a>)}
       {!displayed.length && <p className="ec-empty">現在、このカテゴリーのお知らせはありません。</p>}
     </div>
