@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { content, interfaceCopy, locales, media, siteLinks, type Locale } from "../../../content";
+import { content, interfaceCopy, locales, media, siteLinks, steamWishlistOpen, type Locale } from "../../../content";
 import { articles } from "../../articles";
 import { Byline } from "../../byline";
 import { newsLabels, newsPath, storiesFor, type NewsBlock } from "../../catalog";
@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: Props) {
         {edition.body.map((block, i) => <Block key={i} block={block} />)}
         {edition.action === "apply" && locale === "zh" && siteLinks.questionnaire &&
           <a className="primary-action" href={siteLinks.questionnaire} hrefLang="zh-CN" target="_blank" rel="noreferrer">{ui.apply} <span>↗</span></a>}
-        {edition.action === "steam" &&
+        {steamWishlistOpen && edition.action === "steam" &&
           <a className="primary-action" href={siteLinks.steam} target="_blank" rel="noreferrer">{content[locale].hero.primary} <span>↗</span></a>}
         {source && <p className="dispatch-source">
           <a href={source} target="_blank" rel="noreferrer">{newsLabels[locale].source} ↗</a>

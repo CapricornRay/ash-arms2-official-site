@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { siteLinks, steamWishlistOpen } from "../app/content.ts";
 
 const projectRoot = new URL("../", import.meta.url);
 const clientRoot = new URL("../dist/client/", import.meta.url);
@@ -23,6 +24,19 @@ test("exports an independent telemetry entry and the HOME destination", async ()
   assert.doesNotMatch(entry, /class="masthead"|id="news"|class="landing-content"/);
   const home = await readFile(new URL("home/index.html", clientRoot), "utf8");
   assert.doesNotMatch(home, /class="telemetry"|class="landing-receiver"/);
+});
+
+test("gates Steam links, artwork and sharing text without hiding recruitment", async () => {
+  const home = await readFile(new URL("home/index.html", clientRoot), "utf8");
+  assert.match(home, /<button[^>]*landing-cta--recruit/);
+  assert.equal(home.includes("landing-cta--steam"), steamWishlistOpen);
+  assert.equal(home.includes('href="' + siteLinks.steam + '"'), steamWishlistOpen);
+  assert.equal(home.includes("/home-hero/steam.png"), steamWishlistOpen);
+  for (const page of [home, await readFile(new URL("index.html", clientRoot), "utf8")]) {
+    const summaries = page.match(/<meta [^>]*(?:name|property)="(?:og:|twitter:)?description"[^>]*>/g) ?? [];
+    assert.equal(summaries.length, 3);
+    for (const meta of summaries) assert.equal(meta.includes("Wishlist now"), steamWishlistOpen);
+  }
 });
 
 test("connects ABOUT US to all Japanese corporate pages under the configured base", async () => {

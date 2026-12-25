@@ -3,7 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import { articles } from "../app/news/articles.ts";
 import { homeLimit, pageOf, pageSize, storiesFor } from "../app/news/catalog.ts";
-import { locales, siteLinks } from "../app/content.ts";
+import { locales, siteLinks, steamWishlistOpen } from "../app/content.ts";
 
 const root = new URL("../dist/client/", import.meta.url);
 const base = process.env.GITHUB_ACTIONS === "true" ? "/ash-arms2-official-site" : "";
@@ -102,7 +102,7 @@ test("exports every translated route once, with valid covers, metadata, media an
       assert.ok(page.includes('href="' + base + "/home/?lang=" + locale + '"'), path);
       assert.equal(page.includes('href="' + siteLinks.questionnaire + '"') && !!siteLinks.questionnaire,
         locale === "zh" && entry.action === "apply" && !!siteLinks.questionnaire, path);
-      assert.equal(page.includes('href="' + siteLinks.steam + '"'), entry.action === "steam");
+      assert.equal(page.includes('href="' + siteLinks.steam + '"'), steamWishlistOpen && entry.action === "steam", path);
       assert.ok(entry.body.length > 0, path);
       for (const match of page.matchAll(/(?:src|poster)="([^"]*\/media\/[^"]+)"/g)) {
         assert.ok(match[1].startsWith(base + "/media/"), match[1]);

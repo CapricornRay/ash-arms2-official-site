@@ -377,9 +377,11 @@ export const content = {
 } as const;
 
 
-// Use the public fill link. Clear it when recruitment closes.
+export const steamWishlistOpen = false;
+
 export const siteLinks = {
   steam: "https://store.steampowered.com/app/4483300/",
+  // Use the public fill link. Clear it when recruitment closes.
   questionnaire: "https://wj.qq.com/s2/29186774/ymu0/",
   company: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/embers/`,
 };

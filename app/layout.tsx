@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { steamWishlistOpen } from "./content";
 import "./globals.css";
 import "./home-hero.css";
 import "./showcase.css";
@@ -7,11 +8,12 @@ import "./dolls.css";
 export const dynamic = "force-static";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const wishlistNotice = steamWishlistOpen ? " Wishlist now on Steam for PC." : "";
+const socialDescription = "Restart the war on the dark side of the Moon." + wishlistNotice;
 
 export const metadata: Metadata = {
   title: "Ash Arms II: The Darkside of the Moon | Official Site",
-  description:
-    "Ash Arms II: The Darkside of the Moon official website. Wishlist now on Steam for PC.",
+  description: "Ash Arms II: The Darkside of the Moon official website." + wishlistNotice,
   applicationName: "Ash Arms II",
   formatDetection: { email: false },
   keywords: ["Ash Arms II", "The Darkside of the Moon", "Steam", "PC", "war game", "mecha"],
@@ -21,13 +23,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Ash Arms II: The Darkside of the Moon",
-    description: "Restart the war on the dark side of the Moon. Wishlist now on Steam for PC.",
+    description: socialDescription,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Ash Arms II: The Darkside of the Moon",
-    description: "Wishlist now on Steam for PC.",
+    description: socialDescription,
   },
 };
 

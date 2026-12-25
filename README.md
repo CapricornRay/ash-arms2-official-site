@@ -5,7 +5,7 @@
 ## 功能
 
 - 简体中文、English、日本語、한국어、Русский 五语切换
-- 首页测试招募弹窗、Steam 愿望单与侧边官方社区
+- 首页测试招募弹窗、可开关的 Steam 愿望单与侧边官方社区
 - 52 秒静音实机循环和可切换的 PV01 背景音乐
 - 分类新闻、六章五语世界观、三名 DOLLS 格纳库展示与三支官方影像
 - 居中双品牌页脚、商务合作和招聘邮箱
@@ -96,4 +96,4 @@ Remove-Item Env:GITHUB_ACTIONS
 - 标题、SEO、图标：`app/layout.tsx`
 - 图片素材：`public/media/`
 
-Steam 地址统一在 `app/content.ts` 的 `siteLinks.steam` 维护，首页和文章共用。
+Steam 地址统一在 `app/content.ts` 的 `siteLinks.steam` 维护。商店开放后，核对地址并将同文件的 `steamWishlistOpen` 改为 `true`，重新构建发布即可恢复五语首页按钮、已设置 `action: "steam"` 的文章按钮和分享摘要中的愿望单提示。

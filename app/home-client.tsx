@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { content, interfaceCopy, media, localeLabels, locales, siteLinks, socialLinks, type Locale } from "./content";
+import { content, interfaceCopy, media, localeLabels, locales, siteLinks, socialLinks, steamWishlistOpen, type Locale } from "./content";
 import Showcase, { AmbientVideo, Overlay } from "./showcase";
 import type { Story } from "./news/catalog";
 
@@ -161,11 +161,11 @@ export default function Home({ news }: { news: Record<Locale, Story[]> }) {
               <span className={useChineseArtwork ? "hero-text-only" : undefined}>{ui.recruit}</span>
               {useChineseArtwork && <HeroArtwork asset="recruit" />}
             </button>
-            <a className={"landing-cta landing-cta--steam" + (useChineseArtwork ? " has-art" : "")}
+            {steamWishlistOpen && <a className={"landing-cta landing-cta--steam" + (useChineseArtwork ? " has-art" : "")}
               href={siteLinks.steam} target="_blank" rel="noreferrer">
               <span className={useChineseArtwork ? "hero-text-only" : undefined}>{copy.hero.primary}</span>
               {useChineseArtwork && <HeroArtwork asset="steam" />}
-            </a>
+            </a>}
           </div>
         </div>
       </div>
